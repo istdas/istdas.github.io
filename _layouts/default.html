@@ -145,6 +145,15 @@
   .fact dt { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 0.35rem; }
   .fact dd { margin: 0; color: var(--ink-soft); }
 
+  .outputs { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.6rem; }
+  .output { border-top: 2px solid var(--teal); padding-top: 0.9rem; }
+  .output .label { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; }
+  .output h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; line-height: 1.35; margin: 0.4rem 0 0.4rem; max-width: 40ch; }
+  .output h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .output h3 a:hover { color: var(--brass); }
+  .output-authors { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+  .output-link { margin: 0.6rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; }
+
   footer {
     background: var(--ink);
     color: #C9CDD3;
@@ -256,6 +265,22 @@
       {% endfor %}
     </div>
   </section>
+
+  {% if page.outputs %}
+  <section id="outputs">
+    <h2>Outputs</h2>
+    <ul class="outputs">
+      {% for output in page.outputs %}
+      <li class="output">
+        <span class="label">{{ output.label }}{% if output.year %} · {{ output.year }}{% endif %}</span>
+        <h3><a href="{{ output.url }}">{{ output.title }}</a></h3>
+        {% if output.authors %}<p class="output-authors">{{ output.authors }}</p>{% endif %}
+        {% if output.link_text %}<p class="output-link"><a href="{{ output.url }}">{{ output.link_text }} →</a></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </main>
 
 <footer>

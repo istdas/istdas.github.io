@@ -65,6 +65,14 @@ meetings:
         title: "Roadmap writing; broad collaboration contexts (China, Japan, EU, Asia); final discussion and planning for the next step."
     note: "Around Okayama: Korakuen Garden (one of Japan's three great gardens), Okayama Castle, and the canal town of Kurashiki are all nearby."
 
+outputs:
+  - label: "Preprint"
+    year: "2026"
+    title: "Coordinating Intelligence for Diversity, Sovereignty, and Compliance in Computing Continuum"
+    authors: "Hong-Linh Truong, Donghui Lin, Yohei Murakami, Liang Zhang"
+    url: "https://research.aalto.fi/en/publications/coordinating-intelligence-for-diversity-sovereignty-and-complianc/"
+    link_text: "Read and download at the Aalto University research portal"
+
 footer_note: "This page will grow with the collaboration — outputs and future meetings will be linked here."
 ---
 ISTDAS is a small group of scientists who gather to discuss a set of closely related topics: intelligent and smart services; sovereign data and AI, including edge data and AI; and coordination principles and techniques, notably the coordination of AI agents.
