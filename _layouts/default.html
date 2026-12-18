@@ -218,6 +218,22 @@
     </div>
   </section>
 
+  {% if page.outputs %}
+  <section id="outputs">
+    <h2>Outputs</h2>
+    <ul class="outputs">
+      {% for output in page.outputs %}
+      <li class="output">
+        <span class="label">{{ output.label }}{% if output.year %} · {{ output.year }}{% endif %}</span>
+        <h3><a href="{{ output.url }}">{{ output.title }}</a></h3>
+        {% if output.authors %}<p class="output-authors">{{ output.authors }}</p>{% endif %}
+        {% if output.link_text %}<p class="output-link"><a href="{{ output.url }}">{{ output.link_text }} →</a></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section id="meetings">
     <h2>Meetings</h2>
     <div class="meetings">
@@ -265,22 +281,6 @@
       {% endfor %}
     </div>
   </section>
-
-  {% if page.outputs %}
-  <section id="outputs">
-    <h2>Outputs</h2>
-    <ul class="outputs">
-      {% for output in page.outputs %}
-      <li class="output">
-        <span class="label">{{ output.label }}{% if output.year %} · {{ output.year }}{% endif %}</span>
-        <h3><a href="{{ output.url }}">{{ output.title }}</a></h3>
-        {% if output.authors %}<p class="output-authors">{{ output.authors }}</p>{% endif %}
-        {% if output.link_text %}<p class="output-link"><a href="{{ output.url }}">{{ output.link_text }} →</a></p>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
 </main>
 
 <footer>
